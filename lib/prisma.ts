@@ -18,7 +18,7 @@ const tenantModels = new Set([
   'DriverActivityEvent', 'DriverPosition', 'DriverRegulatoryDeclaration',
   'IgnoredMailImport', 'Invoice', 'InvoiceLine', 'InvoiceMission',
   'MaintenanceInterventionLine', 'MaintenanceRequest',
-  'MaintenanceStatusHistory', 'Mission', 'MissionAssignment', 'MissionEvent',
+  'MaintenanceStatusHistory', 'Mission', 'MissionAssignment', 'MissionChatMessage', 'MissionEvent',
   'MissionSourceEmail', 'ParkInspection', 'ParkInspectionResult',
   'ParkMovement', 'ParkSpot', 'PlanningRow', 'Trailer',
   'TrailerCustodyEvent', 'Truck', 'TruckEvent', 'TruckPosition',
@@ -36,7 +36,7 @@ function tenantArgs(model: string | undefined, operation: string, args: any) {
   }
   const injectNestedOrganization = (value: any): any => {
     if (Array.isArray(value)) return value.map(injectNestedOrganization);
-    if (!value || typeof value !== 'object' || value instanceof Date) return value;
+    if (!value || typeof value !== 'object' || value instanceof Date || ArrayBuffer.isView(value)) return value;
     const result: any = {};
     for (const [key, child] of Object.entries(value)) {
       if (key === 'create') {

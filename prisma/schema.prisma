@@ -722,6 +722,7 @@ model Mission {
   updatedAt DateTime @updatedAt
 
   assignment           MissionAssignment?
+  chatMessages         MissionChatMessage[]
   events               MissionEvent[]
   driverActivityEvents DriverActivityEvent[]
   invoices             Invoice[]
@@ -1507,4 +1508,19 @@ model RouteFailureCache {
   updatedAt   DateTime @updatedAt
 
   @@index([retryAfter])
+}
+
+model MissionChatMessage {
+  id             String @id @default(cuid())
+  organizationId String
+  missionId      String
+  mission        Mission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  authorId       String
+  authorKind     String
+  body           String
+  imageBytes     Bytes?
+  imageMime      String?
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId, missionId, createdAt, id])
 }

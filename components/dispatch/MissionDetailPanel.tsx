@@ -3,6 +3,7 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { MissionChat } from "../shared/MissionChat";
 import { AddressAutocomplete } from "./AddressAutocomplete";
 import type { AddressPlace } from "./AddressAutocomplete";
 import type { CreateMissionFormData } from "./CreateMissionPanel";
@@ -968,6 +969,7 @@ export function MissionDetailPanel({
       </div>
 
       <div className="flex-1 overflow-y-auto py-1">
+      {!isEditing ? <MissionChat key={visibleMission.id} missionId={visibleMission.id} canSend={canEdit} /> : null}
         {sourceEmailError ? (
           <div className="mt-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-800">
             {sourceEmailError}

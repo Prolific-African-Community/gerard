@@ -1,3 +1,4 @@
+import { MissionChat } from '../components/shared/MissionChat'
 import type { GetServerSideProps } from 'next'
 import { useRouter } from 'next/router'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -803,6 +804,7 @@ export default function DriverPage({ username }: DriverPageProps) {
                   </button>
 
                   {isDetailsOpen ? <MissionDetails mission={mission} /> : null}
+                  <MissionChat key={mission.id} missionId={mission.id} />
                 </div>
               </section>
             ) : (
@@ -1035,7 +1037,7 @@ function UpcomingMissionSheet({
         onClick={onClose}
         style={{ border: 0 }}
       />
-      <section className="relative z-10 w-full max-w-[430px] rounded-[34px] bg-white p-5 shadow-[0_28px_80px_rgba(17,19,15,0.22)]">
+      <section className="relative z-10 w-full max-h-[90dvh] overflow-y-auto max-w-[430px] rounded-[34px] bg-white p-5 shadow-[0_28px_80px_rgba(17,19,15,0.22)]">
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-black/10" />
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -1118,6 +1120,7 @@ function UpcomingMissionSheet({
             <DisabledRoundAction label="Tel" />
           )}
         </div>
+        <MissionChat key={mission.id} missionId={mission.id} />
       </section>
     </div>
   )
