@@ -25,11 +25,19 @@ function getMissionPriority(status: MissionStatus) {
   return 4
 }
 
+function asRecord(value: unknown): Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {}
+}
+
 function mapMissionAssignment(
   assignment: NonNullable<
     Awaited<ReturnType<typeof getDriverAssignments>>
   >[number]
 ) {
+  const requirements = asRecord(assignment.mission.requirements)
+  const contacts = asRecord(assignment.mission.contacts)
   return {
     id: assignment.mission.id,
     assignmentId: assignment.id,
@@ -48,15 +56,18 @@ function mapMissionAssignment(
     status: assignment.mission.status,
     clientReference: assignment.mission.clientReference,
     requiredTruckType: assignment.mission.requiredTruckType,
-    priceAmount: assignment.mission.priceAmount,
-    priceCurrency: assignment.mission.priceCurrency,
-    paymentTerms: assignment.mission.paymentTerms,
     preAnnouncementRequired: assignment.mission.preAnnouncementRequired,
     preAnnouncementSent: assignment.mission.preAnnouncementSent,
-    notes: assignment.mission.notes,
-    requirements: assignment.mission.requirements,
-    contacts: assignment.mission.contacts,
-    billingInfo: assignment.mission.billingInfo,
+    requirements: {
+      straps: requirements.straps === true,
+      protectiveCorners: requirements.protectiveCorners === true,
+      emptyTrailer: requirements.emptyTrailer === true,
+      safetyVest: requirements.safetyVest === true,
+    },
+    contacts: {
+      pickupPhone: typeof contacts.pickupPhone === 'string' ? contacts.pickupPhone : null,
+      deliveryPhone: typeof contacts.deliveryPhone === 'string' ? contacts.deliveryPhone : null,
+    },
     routeDistanceMeters: assignment.mission.routeDistanceMeters,
     routeDurationSeconds: assignment.mission.routeDurationSeconds,
     scheduledDate: assignment.scheduledDate,
@@ -70,7 +81,6 @@ function mapMissionAssignment(
         }
       : null,
     trailerChangePlanned: assignment.trailerChangePlanned,
-    trailerTransitions: assignment.trailerTransitions,
   }
 }
 

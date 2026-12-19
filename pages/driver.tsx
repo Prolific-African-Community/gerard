@@ -69,15 +69,10 @@ type DriverMission = {
   status: DriverMissionStatus
   clientReference?: string | null
   requiredTruckType?: string | null
-  priceAmount?: number | null
-  priceCurrency?: string | null
-  paymentTerms?: string | null
   preAnnouncementRequired?: boolean
   preAnnouncementSent?: boolean
-  notes?: string | null
   requirements?: Record<string, unknown> | null
   contacts?: Record<string, unknown> | null
-  billingInfo?: Record<string, unknown> | null
   routeDistanceMeters?: number | null
   routeDurationSeconds?: number | null
   trailer?: {
@@ -87,7 +82,6 @@ type DriverMission = {
     currentLocationAddress?: string | null
   } | null
   trailerChangePlanned?: boolean
-  trailerTransitions?: unknown
 }
 
 type DriverPageProps = {
@@ -993,7 +987,6 @@ function Pill({ children }: { children: string }) {
 
 function MissionDetails({ mission }: { mission: DriverMission }) {
   const contacts = mission.contacts ?? {}
-  const billingInfo = mission.billingInfo ?? {}
   const requirements = mission.requirements ?? {}
 
   return (
@@ -1001,27 +994,9 @@ function MissionDetails({ mission }: { mission: DriverMission }) {
       <DetailLine label="Référence client" value={mission.clientReference} />
       <DetailLine label="Type camion" value={mission.requiredTruckType} />
       <DetailLine
-        label="Paiement"
-        value={
-          mission.paymentTerms ??
-          (mission.priceAmount
-            ? `${mission.priceAmount} ${mission.priceCurrency ?? ''}`.trim()
-            : null)
-        }
-      />
-      <DetailLine label="Notes" value={mission.notes} />
-      <DetailLine
         label="Contact pickup"
         value={
           typeof contacts.pickupPhone === 'string' ? contacts.pickupPhone : null
-        }
-      />
-      <DetailLine
-        label="Facturation"
-        value={
-          typeof billingInfo.instructions === 'string'
-            ? billingInfo.instructions
-            : null
         }
       />
       <div className="flex flex-wrap gap-2 pt-1">
@@ -1112,12 +1087,6 @@ function UpcomingMissionSheet({
             <Pill key={badge}>{badge}</Pill>
           ))}
         </div>
-
-        {mission.notes ? (
-          <p className="mt-4 rounded-[22px] bg-[#F4F5F1] px-4 py-3 text-xs font-semibold leading-snug text-[#5f665b]">
-            {mission.notes}
-          </p>
-        ) : null}
 
         <div className="mt-4 rounded-[22px] bg-lime-50 px-4 py-3 text-xs font-black text-[#49630b]">
           Disponible après la mission en cours.

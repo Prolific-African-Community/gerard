@@ -163,12 +163,9 @@ async function handler(
     )
     const nextTruckStatus = getNextTruckStatus(action)
 
-    const result = await prisma.$transaction(async (tx) => {
-      let updatedMission = assignment.mission
-      let updatedTruck = truck
-
+    await prisma.$transaction(async (tx) => {
       if (assignment.mission.status !== nextMissionStatus) {
-        updatedMission = await tx.mission.update({
+        await tx.mission.update({
           where: {
             id: assignment.missionId,
           },
@@ -196,7 +193,7 @@ async function handler(
       }
 
       if (truck && nextTruckStatus && truck.status !== nextTruckStatus) {
-        updatedTruck = await tx.truck.update({
+        await tx.truck.update({
           where: {
             id: truck.id,
           },
@@ -221,20 +218,11 @@ async function handler(
           },
         })
       }
-
-      return {
-        mission: updatedMission,
-        truck: updatedTruck,
-      }
     })
 
     await synchronizeParkPresence()
 
-    return res.status(200).json({
-      ok: true,
-      mission: result.mission,
-      truck: result.truck,
-    })
+    return res.status(200).json({ ok: true })
   } catch (error) {
     console.error('Failed to apply driver mission action', {
       driverId: sessionUser.driverId,
